@@ -131,7 +131,9 @@ Adding the flag will have the following two effects:
 * New contents inside of `bcd_7segment_lut.diagram.json`.
 * A new file `sketch.ino` is created.
 
-When we inspect `bcd_7segment_lut.diagram.json` we will find three major modifications:
+When we inspect `bcd_7segment_lut.diagram.json` we will find four major modifications (compared to when using the `--tinytapeout` flag instead of `--test`):
+
+The default parts from the wokwi template have been removed.
 
 The parts list is extended by an [Arduino Mega](https://docs.wokwi.com/parts/wokwi-arduino-mega):
 
@@ -155,7 +157,7 @@ A section for including a [serial monitor](https://docs.wokwi.com/guides/serial-
 }
 ```
 
-And the third major change is that the generated digital design's inputs and outputs are automatically wired with digital I/O pins of the Arduino Mega.
+And the fourth major change is that the generated digital design's inputs and outputs are automatically wired with digital I/O pins of the Arduino Mega.
 
 The `sketch.ino` file contains generated code to automatically verify the digital design by applying all possible input combinations and checking the digital design outputs against the expectations from the truth table.
 
