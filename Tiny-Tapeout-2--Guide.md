@@ -121,6 +121,9 @@ Let's simulate the design!
 1. Start the simulation.
 1. Toggle the input switches and check if the 7-segment display lights up the expected segments.
 
+(The finished generated demo project can be found here: https://wokwi.com/projects/347688030570545747)
+
+
 As manual verification can be quite tedious, especially for designs with many input signals, `wokwi-lookup-table-generator` provides an option for automated verification: call the tool again, but replace the `--tinytapeout` (or `-tt`) flag with the `--test` (or `-t`) flag.
 
 ```
