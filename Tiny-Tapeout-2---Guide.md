@@ -66,8 +66,11 @@ The same way a single column of the truth table describes if an output signal is
 We're now ready to run the generator by specifying the logic input file (`-f`) and the wokwi schematic output file (`-o`):
 
 ```
-python3 generate.py -f ./demos/bcd_7segment_lut.logic.json -o bcd_7segment_lut.diagram.json
+python3 generate.py -f ./demos/bcd_7segment_lut.logic.json -o bcd_7segment_lut.diagram.json --tinytapeout
 ```
+
+Also do not forget to activate the flag `--tinytapeout` (or `-tt`) so that the default parts from the tinytapeout wokwi template are also generated.
+
 
 We can open and inspect the output file with wokwi's [diagram.json file format](https://docs.wokwi.com/diagram-format). It defines the parts (basically AND and OR gates) and the connections between those parts:
 
@@ -115,11 +118,10 @@ Let's simulate the design!
 1. Switch the editor view from tab `tiny-tapeout-poc-new-internal-pulls.ino` to tab `diagram.json`.
 1. Select the whole file content, delete it and replace it by the contents of the generated JSON file `bcd_7segment_lut.diagram.json`.
 1. Please note that your browser may be unresponsive for a moment (several seconds) as wokwi is processing the new JSON contents.
-1. Open another copy of the [Wokwi template](https://wokwi.com/projects/339800239192932947) in another browser tap and copy all of the components ("Digital Input Breakout Board", "Digital Output Breakout Board", 7-segment display, etc) and paste it in your schematic.
 1. Start the simulation.
 1. Toggle the input switches and check if the 7-segment display lights up the expected segments.
 
-As manual verification can be quite tedious, especially for designs with many input signals, `wokwi-lookup-table-generator` provides an option for automated verification: call the tool again, but append the `--test` flag.
+As manual verification can be quite tedious, especially for designs with many input signals, `wokwi-lookup-table-generator` provides an option for automated verification: call the tool again, but replace the `--tinytapeout` (or `-tt`) flag with the `--test` (or `-t`) flag.
 
 ```
 python3 generate.py -f ./demos/2bit_half_adder.logic.json -o 2bit_half_adder.diagram.json --test
