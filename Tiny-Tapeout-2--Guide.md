@@ -121,7 +121,7 @@ Let's simulate the design!
 1. Start the simulation.
 1. Toggle the input switches and check if the 7-segment display lights up the expected segments.
 
-(The finished generated demo project can be found here: https://wokwi.com/projects/347688030570545747)
+*(The finished generated demo project can be found here: https://wokwi.com/projects/347688030570545747)*
 
 
 As manual verification can be quite tedious, especially for designs with many input signals, `wokwi-lookup-table-generator` provides an option for automated verification: call the tool again, but replace the `--tinytapeout` (or `-tt`) flag with the `--test` (or `-t`) flag.
@@ -195,6 +195,9 @@ Let's simulate and verify the design!
 1. Select the whole file content, delete it and replace it by the contents of the newly generated JSON file `bcd_7segment_lut.diagram.json`.
 1. Start the simulation.
 1. On the bottom right of the wokwi simulation window an area with serial output data from the Arduino Mega should pop up and show the results of the verification for every combination of input signals and finally an overall result.
+
+*(The finished generated demo project can be found here: https://wokwi.com/projects/347688283983053395)*
+
 
 ```
 Design has 4 inputs.
